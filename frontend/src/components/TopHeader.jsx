@@ -1,43 +1,57 @@
 import React, { useState } from "react";
 import { useAuth } from "@/lib/auth";
-import { useNavigate, Link } from "react-router-dom";
-import { ChevronDown, LogOut, Plus, Briefcase } from "lucide-react";
+import { useNavigate, Link, useLocation } from "react-router-dom";
+import { ChevronDown, LogOut, Plus, Briefcase, ArrowLeft, Home } from "lucide-react";
 
 export default function TopHeader() {
   const { user, activeBusiness, businesses, setActive, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const initials = (user?.full_name || user?.email || "?").slice(0, 1).toUpperCase();
+  const isHome = location.pathname === "/";
 
   return (
     <header
       className="sticky top-0 z-40 glass border-b border-border"
       data-testid="top-header"
     >
-      <div className="max-w-screen-md mx-auto px-4 h-14 flex items-center justify-between">
+      <div className="max-w-screen-md mx-auto px-4 h-14 flex items-center justify-between gap-2">
+        {!isHome && (
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            data-testid="back-to-home"
+            aria-label="Back to dashboard"
+            className="h-9 w-9 rounded-lg border border-border bg-card hover:bg-muted grid place-items-center active:scale-95 transition shrink-0"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+        )}
+
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           data-testid="business-switcher"
-          className="flex items-center gap-2 -ml-1 px-2 py-1.5 rounded-lg hover:bg-muted active:scale-95 transition"
+          className="flex-1 min-w-0 flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-muted active:scale-95 transition"
         >
-          <div className="h-7 w-7 rounded-md bg-primary text-primary-foreground grid place-items-center font-heading font-bold text-xs">
+          <div className="h-7 w-7 rounded-md bg-primary text-primary-foreground grid place-items-center font-heading font-bold text-xs shrink-0">
             {(activeBusiness?.name || "BD").slice(0, 2).toUpperCase()}
           </div>
-          <div className="text-left">
+          <div className="text-left min-w-0">
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold leading-none">Business</div>
-            <div className="font-heading font-bold text-sm leading-tight truncate max-w-[160px]">
+            <div className="font-heading font-bold text-sm leading-tight truncate">
               {activeBusiness?.name || "Select business"}
             </div>
           </div>
-          <ChevronDown className="h-4 w-4 text-muted-foreground" />
+          <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0" />
         </button>
 
         <button
           type="button"
           onClick={() => navigate("/settings")}
           data-testid="profile-button"
-          className="h-9 w-9 rounded-full bg-secondary text-secondary-foreground font-heading font-bold grid place-items-center active:scale-95 transition"
+          className="h-9 w-9 rounded-full bg-secondary text-secondary-foreground font-heading font-bold grid place-items-center active:scale-95 transition shrink-0"
         >
           {initials}
         </button>
