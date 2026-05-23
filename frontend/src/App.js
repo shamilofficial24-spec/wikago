@@ -19,6 +19,7 @@ import Purchases from "@/pages/Purchases";
 import Remittances from "@/pages/Remittances";
 import Finance from "@/pages/Finance";
 import MiscEntries from "@/pages/MiscEntries";
+import POS from "@/pages/POS";
 
 function Shell({ Page }) {
   return (
@@ -32,7 +33,6 @@ function Shell({ Page }) {
 
 export default function App() {
   useEffect(() => {
-    // Init dark mode from localStorage
     if (localStorage.getItem("wikago_theme") === "dark") {
       document.documentElement.classList.add("dark");
     }
@@ -57,6 +57,7 @@ export default function App() {
           <Route path="/remittances" element={<Shell Page={Remittances} />} />
           <Route path="/finance" element={<Shell Page={Finance} />} />
           <Route path="/misc" element={<Shell Page={MiscEntries} />} />
+          <Route path="/pos" element={<Shell Page={POS} />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

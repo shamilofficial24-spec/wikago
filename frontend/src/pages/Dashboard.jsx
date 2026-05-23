@@ -5,6 +5,7 @@ import { fmtINR, fmtPct, CHANNEL_COLOR } from "@/lib/format";
 import { Card, StatCard, ChannelBadge, EmptyState } from "@/components/Primitives";
 import { TrendingUp, TrendingDown, Package, AlertTriangle, ShoppingCart, IndianRupee, Wallet, Inbox, Truck, Zap, Plus, X, Save, Loader2, ListChecks, BarChart3, Receipt, PieChart, Settings as SettingsIcon } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import ShareSummary from "@/components/ShareSummary";
 
 const PERIODS = [
   { id: "7d", label: "7D" },
@@ -58,29 +59,35 @@ export default function Dashboard() {
           <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Performance</div>
           <h1 className="font-heading font-extrabold text-2xl tracking-tight">Dashboard</h1>
         </div>
-        <div className="inline-flex bg-muted rounded-lg p-0.5 gap-0.5">
-          {PERIODS.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => setPeriod(p.id)}
-              data-testid={`period-${p.id}`}
-              className={`px-3 py-1.5 rounded-md text-xs font-bold transition ${
-                period === p.id ? "bg-card shadow-sm text-foreground" : "text-muted-foreground"
-              }`}
-            >
-              {p.label}
-            </button>
-          ))}
+        <div className="flex items-center gap-1.5">
+          <ShareSummary data={data} businessName={activeBusiness?.name || "Business"} />
+          <div className="inline-flex bg-muted rounded-lg p-0.5 gap-0.5">
+            {PERIODS.map((p) => (
+              <button
+                key={p.id}
+                onClick={() => setPeriod(p.id)}
+                data-testid={`period-${p.id}`}
+                className={`px-2.5 py-1.5 rounded-md text-xs font-bold transition ${
+                  period === p.id ? "bg-card shadow-sm text-foreground" : "text-muted-foreground"
+                }`}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Quick action row */}
-      <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => navigate("/add")} data-testid="dash-add-order" className="h-12 rounded-xl bg-primary text-primary-foreground font-bold text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+      <div className="grid grid-cols-3 gap-2">
+        <button onClick={() => navigate("/add")} data-testid="dash-add-order" className="h-12 rounded-xl bg-primary text-primary-foreground font-bold text-xs inline-flex items-center justify-center gap-1 active:scale-[0.98] transition">
           <Plus className="h-4 w-4" /> Add Order
         </button>
-        <button onClick={() => setShowQuickAdd(true)} disabled={!lastOrder} data-testid="dash-quick-add" className="h-12 rounded-xl border border-border bg-card font-bold text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition disabled:opacity-50">
-          <Zap className="h-4 w-4 text-warning" /> Quick Add
+        <button onClick={() => navigate("/pos")} data-testid="dash-pos" className="h-12 rounded-xl bg-foreground text-background font-bold text-xs inline-flex items-center justify-center gap-1 active:scale-[0.98] transition">
+          <ShoppingCart className="h-4 w-4" /> POS Sale
+        </button>
+        <button onClick={() => setShowQuickAdd(true)} disabled={!lastOrder} data-testid="dash-quick-add" className="h-12 rounded-xl border border-border bg-card font-bold text-xs inline-flex items-center justify-center gap-1 active:scale-[0.98] transition disabled:opacity-50">
+          <Zap className="h-4 w-4 text-warning" /> Quick
         </button>
       </div>
 
@@ -88,6 +95,7 @@ export default function Dashboard() {
       <div data-testid="quick-access-grid">
         <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-2">Quick Access</div>
         <div className="grid grid-cols-4 gap-2">
+          <QuickTile to="/pos" icon={ShoppingCart} label="POS Sale" color="primary" testid="qa-pos" />
           <QuickTile to="/entries" icon={ListChecks} label="Orders" color="indigo" testid="qa-orders" />
           <QuickTile to="/inventory" icon={Package} label="Inventory" color="emerald" testid="qa-inventory" badge={data.inventory.low_stock + data.inventory.out_of_stock || null} badgeTone="warning" />
           <QuickTile to="/remittances" icon={Wallet} label="COD" color="amber" testid="qa-remit" badge={data.remittances.pending > 0 ? "!" : null} badgeTone="warning" />
@@ -95,7 +103,6 @@ export default function Dashboard() {
           <QuickTile to="/misc" icon={Receipt} label="Income / Expense" color="rose" testid="qa-misc" />
           <QuickTile to="/analytics" icon={BarChart3} label="Analytics" color="violet" testid="qa-analytics" />
           <QuickTile to="/finance" icon={PieChart} label="Finance" color="profit" testid="qa-finance" />
-          <QuickTile to="/settings" icon={SettingsIcon} label="Settings" color="slate" testid="qa-settings" />
         </div>
       </div>
 
@@ -274,6 +281,7 @@ export default function Dashboard() {
 
 function QuickTile({ to, icon: Icon, label, color = "indigo", testid, badge, badgeTone }) {
   const colorMap = {
+    primary: "bg-primary text-primary-foreground",
     indigo: "bg-indigo-100 text-indigo-700",
     emerald: "bg-emerald-100 text-emerald-700",
     amber: "bg-amber-100 text-amber-700",
