@@ -1,0 +1,116 @@
+{
+  "theme": {
+    "mode": "light",
+    "archetype": "Archetype 4: Swiss & High-Contrast",
+    "description": "Crisp, Razorpay/CRED-lite aesthetic. High contrast, mobile-first, built for data density, speed, and trust.",
+    "core_principles": [
+      "Information hierarchy first: Critical metrics (Net Profit, COD Remittance) front and center.",
+      "Card-based modular UI with 'Control Room' grid layout for dense data.",
+      "Visual urgency: Use vivid colors exclusively for actionable or critical data (Profit = Green, Loss = Red, Pending COD = Amber)."
+    ]
+  },
+  "colors": {
+    "primary": {
+      "DEFAULT": "#1E3A8A",
+      "hover": "#1E40AF",
+      "foreground": "#FFFFFF"
+    },
+    "secondary": {
+      "DEFAULT": "#0F172A",
+      "foreground": "#FFFFFF"
+    },
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "border": "#E2E8F0",
+    "text": {
+      "main": "#0F172A",
+      "muted": "#64748B",
+      "inverse": "#FFFFFF"
+    },
+    "status": {
+      "profit": "#16A34A",
+      "profit_bg": "#DCFCE7",
+      "loss": "#DC2626",
+      "loss_bg": "#FEE2E2",
+      "warning": "#F59E0B",
+      "warning_bg": "#FEF3C7"
+    },
+    "channels": {
+      "amazon": "#FF9900",
+      "meesho": "#DF336E",
+      "flipkart": "#2874F0",
+      "whatsapp": "#25D366",
+      "instagram": "#E1306C",
+      "shiprocket": "#1A1A1A"
+    }
+  },
+  "typography": {
+    "heading_font": "Cabinet Grotesk",
+    "body_font": "Manrope",
+    "imports": [
+      "@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400,900&display=swap');",
+      "@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');"
+    ],
+    "scale": {
+      "h1": "text-4xl sm:text-5xl font-extrabold tracking-tighter",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-bold tracking-tight",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-sm sm:text-base font-medium leading-relaxed",
+      "small": "text-xs sm:text-sm font-medium",
+      "overline": "text-[10px] sm:text-xs uppercase tracking-[0.2em] font-bold text-slate-500"
+    },
+    "rules": [
+      "Use `tabular-nums` class on ALL financial values and order counts for vertical alignment.",
+      "Headings must use Cabinet Grotesk with tight tracking.",
+      "Body must use Manrope."
+    ]
+  },
+  "layout_and_spacing": {
+    "strategy": "Mobile-first, bottom tab navigation. Grid B (Control Room) for dashboards.",
+    "spacing_scale": "Tailwind standard (p-2, p-4, p-6). Emphasize optical alignment on mobile.",
+    "containers": "Max width md (max-w-screen-md) for central app container to simulate mobile-first on desktop, or full fluid width for actual desktop dashboard view depending on viewport.",
+    "mobile_nav": "Fixed bottom navigation bar (Home, Orders, Add, Analytics, Settings) at z-50. bg-white/90 backdrop-blur-xl with a border-t border-slate-200.",
+    "header": "Sticky top header at z-40. bg-white/90 backdrop-blur-xl with border-b border-slate-200."
+  },
+  "components": {
+    "cards": "Flat solid surfaces. 1px solid border (`border-slate-200`), rounded-xl, shadow-sm. No soft blurry shadows. On active/hover: border darkens, slight shadow increase.",
+    "buttons": "rounded-lg. Primary actions use primary color (indigo-900). High contrast. Active states scale down slightly (scale-95).",
+    "inputs": "Shadcn defaults but ensure minimum height of h-12 on mobile for tap accessibility (44px min).",
+    "tables": "Dense rows (`py-2`). Left aligned content, right aligned currency values. Use sticky headers for long lists.",
+    "charts": "Recharts. Bar charts for multi-channel profit comparison, Area charts for P&L trends, Donut for expense breakdown.",
+    "badges": "rounded-full, uppercase text-xs tracking-wider, px-2.5 py-0.5. Used heavily for Order Status and Channels."
+  },
+  "motion": {
+    "page_transitions": "Framer motion: subtle fade and slide up (y: 10, opacity: 0 to y: 0, opacity: 1).",
+    "interactions": "Tap highlights and micro-scales on buttons.",
+    "loading": "Shadcn Skeleton components. No endless spinners for data widgets."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Regular weight, strokeWidth 1.5. Clean, predictable."
+  },
+  "assets": {
+    "images": {
+      "auth_background": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/f95e1a4b-3840-4020-b7ac-62139ef71840/images/8bf10fe4eaa99da161c72436a9a622fccdc27e9725b9d9b0f0df3d08abb2967e.png",
+        "description": "Premium abstract indigo/slate background for auth pages (Razorpay/CRED-lite vibe)"
+      },
+      "avatar_placeholder": {
+        "url": "https://images.unsplash.com/photo-1522508042487-6e6684f78c5b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBzbWFsbCUyMGJ1c2luZXNzJTIwb3duZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3Nzk1MjE3MDF8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Default user avatar for profile/settings"
+      },
+      "empty_state_bg": {
+        "url": "https://images.unsplash.com/photo-1716363013751-78dc48b0403d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMHBhdHRlcm4lMjBsaWdodCUyMGdyYXl8ZW58MHx8fHwxNzc5NTIxNzAxfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Subtle light gray geometric pattern for empty states (No Orders, No Inventory)"
+      }
+    }
+  },
+  "critical_rules_for_main_agent": {
+    "testing": "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., `data-testid=\"add-order-button\"`).",
+    "financial_display": "Always use the Rupee symbol (₹). Color-code strictly: green for profit, red for loss.",
+    "offline_first": "UI must accommodate sync states (e.g., 'Synced 2m ago', 'Offline - Changes saved locally').",
+    "mobile_ui": "Implement standard mobile paradigms: bottom sheets for filters, full-screen dialogs for complex forms (Order Add).",
+    "performance": "Avoid heavy HTML/CSS bloat. Lazy load charts. Optimize all listing views with virtual scrolling if possible."
+  }
+}
