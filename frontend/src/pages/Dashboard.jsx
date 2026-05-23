@@ -3,7 +3,7 @@ import { useAuth } from "@/lib/auth";
 import api from "@/lib/api";
 import { fmtINR, fmtPct, CHANNEL_COLOR } from "@/lib/format";
 import { Card, StatCard, ChannelBadge, EmptyState } from "@/components/Primitives";
-import { TrendingUp, TrendingDown, Package, AlertTriangle, ShoppingCart, IndianRupee, Wallet, Inbox, Truck, Zap, Plus, X, Save, Loader2 } from "lucide-react";
+import { TrendingUp, TrendingDown, Package, AlertTriangle, ShoppingCart, IndianRupee, Wallet, Inbox, Truck, Zap, Plus, X, Save, Loader2, ListChecks, BarChart3, Receipt, PieChart, Settings as SettingsIcon } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 const PERIODS = [
@@ -82,6 +82,21 @@ export default function Dashboard() {
         <button onClick={() => setShowQuickAdd(true)} disabled={!lastOrder} data-testid="dash-quick-add" className="h-12 rounded-xl border border-border bg-card font-bold text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition disabled:opacity-50">
           <Zap className="h-4 w-4 text-warning" /> Quick Add
         </button>
+      </div>
+
+      {/* Quick access grid — all features one tap away */}
+      <div data-testid="quick-access-grid">
+        <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-2">Quick Access</div>
+        <div className="grid grid-cols-4 gap-2">
+          <QuickTile to="/entries" icon={ListChecks} label="Orders" color="indigo" testid="qa-orders" />
+          <QuickTile to="/inventory" icon={Package} label="Inventory" color="emerald" testid="qa-inventory" badge={data.inventory.low_stock + data.inventory.out_of_stock || null} badgeTone="warning" />
+          <QuickTile to="/remittances" icon={Wallet} label="COD" color="amber" testid="qa-remit" badge={data.remittances.pending > 0 ? "!" : null} badgeTone="warning" />
+          <QuickTile to="/purchases" icon={Truck} label="Purchase" color="sky" testid="qa-purchase" />
+          <QuickTile to="/misc" icon={Receipt} label="Income / Expense" color="rose" testid="qa-misc" />
+          <QuickTile to="/analytics" icon={BarChart3} label="Analytics" color="violet" testid="qa-analytics" />
+          <QuickTile to="/finance" icon={PieChart} label="Finance" color="profit" testid="qa-finance" />
+          <QuickTile to="/settings" icon={SettingsIcon} label="Settings" color="slate" testid="qa-settings" />
+        </div>
       </div>
 
       {/* Hero Net Profit */}
@@ -256,6 +271,34 @@ export default function Dashboard() {
     </div>
   );
 }
+
+function QuickTile({ to, icon: Icon, label, color = "indigo", testid, badge, badgeTone }) {
+  const colorMap = {
+    indigo: "bg-indigo-100 text-indigo-700",
+    emerald: "bg-emerald-100 text-emerald-700",
+    amber: "bg-amber-100 text-amber-700",
+    sky: "bg-sky-100 text-sky-700",
+    rose: "bg-rose-100 text-rose-700",
+    violet: "bg-violet-100 text-violet-700",
+    profit: "bg-profit-soft text-profit",
+    slate: "bg-slate-100 text-slate-700",
+  };
+  const badgeColor = badgeTone === "warning" ? "bg-warning" : "bg-loss";
+  return (
+    <Link to={to} data-testid={testid} className="relative flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-card border border-border active:scale-95 transition">
+      <div className={`h-10 w-10 rounded-lg grid place-items-center ${colorMap[color] || colorMap.indigo}`}>
+        <Icon className="h-5 w-5" strokeWidth={2} />
+      </div>
+      <div className="text-[10px] font-bold text-center leading-tight">{label}</div>
+      {badge ? (
+        <span className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full ${badgeColor} text-white text-[10px] font-bold grid place-items-center`}>
+          {badge}
+        </span>
+      ) : null}
+    </Link>
+  );
+}
+
 
 function QuickAddModal({ lastOrder, businessId, onClose }) {
   const [qty, setQty] = useState(lastOrder.qty || 1);
