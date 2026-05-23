@@ -3,8 +3,8 @@ import { useAuth } from "@/lib/auth";
 import api from "@/lib/api";
 import { fmtINR, fmtPct, CHANNEL_COLOR } from "@/lib/format";
 import { Card, StatCard, ChannelBadge, EmptyState } from "@/components/Primitives";
-import { TrendingUp, TrendingDown, Package, AlertTriangle, ShoppingCart, IndianRupee, Wallet, Inbox, Truck } from "lucide-react";
-import { Link } from "react-router-dom";
+import { TrendingUp, TrendingDown, Package, AlertTriangle, ShoppingCart, IndianRupee, Wallet, Inbox, Truck, Zap, Plus, X, Save, Loader2 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 
 const PERIODS = [
   { id: "7d", label: "7D" },
@@ -15,9 +15,12 @@ const PERIODS = [
 
 export default function Dashboard() {
   const { activeBusiness } = useAuth();
+  const navigate = useNavigate();
   const [period, setPeriod] = useState("30d");
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [lastOrder, setLastOrder] = useState(null);
+  const [showQuickAdd, setShowQuickAdd] = useState(false);
 
   useEffect(() => {
     if (!activeBusiness) return;
@@ -26,6 +29,10 @@ export default function Dashboard() {
       .then((r) => setData(r.data))
       .catch(() => {})
       .finally(() => setLoading(false));
+    // Fetch last order for Quick Add
+    api.get("/orders", { params: { business_id: activeBusiness.id, limit: 1 } })
+      .then((r) => setLastOrder(r.data?.[0] || null))
+      .catch(() => {});
   }, [activeBusiness, period]);
 
   if (loading || !data) {
@@ -65,6 +72,16 @@ export default function Dashboard() {
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Quick action row */}
+      <div className="grid grid-cols-2 gap-2">
+        <button onClick={() => navigate("/add")} data-testid="dash-add-order" className="h-12 rounded-xl bg-primary text-primary-foreground font-bold text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+          <Plus className="h-4 w-4" /> Add Order
+        </button>
+        <button onClick={() => setShowQuickAdd(true)} disabled={!lastOrder} data-testid="dash-quick-add" className="h-12 rounded-xl border border-border bg-card font-bold text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition disabled:opacity-50">
+          <Zap className="h-4 w-4 text-warning" /> Quick Add
+        </button>
       </div>
 
       {/* Hero Net Profit */}
@@ -225,6 +242,80 @@ export default function Dashboard() {
           ))}
         </div>
       </Card>
+
+      {showQuickAdd && lastOrder && (
+        <QuickAddModal lastOrder={lastOrder} businessId={activeBusiness.id} onClose={(saved) => {
+          setShowQuickAdd(false);
+          if (saved) {
+            // Refresh
+            api.get("/analytics/dashboard", { params: { business_id: activeBusiness.id, period } }).then((r) => setData(r.data));
+            api.get("/orders", { params: { business_id: activeBusiness.id, limit: 1 } }).then((r) => setLastOrder(r.data?.[0] || null));
+          }
+        }} />
+      )}
+    </div>
+  );
+}
+
+function QuickAddModal({ lastOrder, businessId, onClose }) {
+  const [qty, setQty] = useState(lastOrder.qty || 1);
+  const [paymentType, setPaymentType] = useState(lastOrder.payment_type || "COD");
+  const [saving, setSaving] = useState(false);
+
+  const save = async () => {
+    setSaving(true);
+    try {
+      const payload = { ...lastOrder, qty, payment_type: paymentType };
+      delete payload.id; delete payload.created_at; delete payload.updated_at; delete payload.business_id;
+      delete payload.revenue; delete payload.total_cost; delete payload.net_profit; delete payload.order_date;
+      await api.post("/orders", payload, { params: { business_id: businessId } });
+      onClose(true);
+    } catch (e) {
+      alert(e.response?.data?.detail || "Failed");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:items-center justify-center" data-testid="quick-add-modal">
+      <div className="bg-card w-full md:max-w-md rounded-t-2xl md:rounded-2xl p-5 space-y-3">
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold inline-flex items-center gap-1"><Zap className="h-3 w-3 text-warning" /> Quick Add</div>
+            <div className="font-heading font-bold text-xl">Repeat last order</div>
+          </div>
+          <button onClick={() => onClose(false)} className="h-9 w-9 rounded-lg bg-muted grid place-items-center"><X className="h-4 w-4" /></button>
+        </div>
+
+        <div className="p-3 rounded-lg bg-muted">
+          <div className="flex items-center gap-2">
+            <ChannelBadge channel={lastOrder.channel} size="sm" />
+            <div className="flex-1">
+              <div className="font-bold text-sm truncate">{lastOrder.product_name}</div>
+              <div className="text-[11px] text-muted-foreground tabular-nums">{lastOrder.channel} · ₹{lastOrder.selling_price} / unit</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Quantity</div>
+          <div className="mt-1 flex items-center gap-2">
+            <button onClick={() => setQty(Math.max(1, qty - 1))} className="h-11 w-11 rounded-lg bg-muted font-bold text-lg">−</button>
+            <input type="number" value={qty} onChange={(e) => setQty(Math.max(1, parseInt(e.target.value) || 1))} data-testid="quick-qty" className="flex-1 h-11 text-center font-heading font-bold text-xl tabular-nums rounded-lg border border-input bg-card" />
+            <button onClick={() => setQty(qty + 1)} className="h-11 w-11 rounded-lg bg-muted font-bold text-lg">+</button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          <button onClick={() => setPaymentType("COD")} className={`h-11 rounded-lg font-bold text-sm border ${paymentType === "COD" ? "bg-warn-soft border-warning text-warn" : "bg-card border-border text-muted-foreground"}`} data-testid="quick-cod">COD</button>
+          <button onClick={() => setPaymentType("Prepaid")} className={`h-11 rounded-lg font-bold text-sm border ${paymentType === "Prepaid" ? "bg-profit-soft border-profit text-profit" : "bg-card border-border text-muted-foreground"}`} data-testid="quick-prepaid">Prepaid</button>
+        </div>
+
+        <button onClick={save} disabled={saving} data-testid="quick-add-save" className="w-full h-12 rounded-lg bg-primary text-primary-foreground font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60">
+          {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save order
+        </button>
+      </div>
     </div>
   );
 }

@@ -40,4 +40,4 @@ async def backup_json(business_id: str = Query(...), user: CurrentUser = Depends
         "misc_entries": sb.table("misc_entries").select("*").eq("business_id", business_id).execute().data or [],
         "templates": sb.table("templates").select("*").eq("business_id", business_id).execute().data or [],
     }
-    return JSONResponse(content=payload, headers={"Content-Disposition": "attachment; filename=bizdesk-backup.json"})
+    return JSONResponse(content=payload, headers={"Content-Disposition": "attachment; filename=wikago-backup.json"})

@@ -1,4 +1,4 @@
--- BizDesk Schema Migration
+-- WIKAGO Schema Migration
 -- Run this entire script in Supabase SQL Editor (https://supabase.com/dashboard/project/_/sql/new)
 -- All tables are owned by the public schema, accessed via service_role key (bypasses RLS)
 

@@ -1,4 +1,4 @@
-"""Pydantic models for BizDesk API.
+"""Pydantic models for WIKAGO API.
 All models use simple field names matching Supabase table columns.
 """
 from datetime import date, datetime

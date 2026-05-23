@@ -1,1 +1,1 @@
-# BizDesk backend package
+# WIKAGO backend package

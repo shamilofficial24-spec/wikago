@@ -6,17 +6,17 @@ const AuthContext = createContext(null);
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     try {
-      const raw = localStorage.getItem("bizdesk_user");
+      const raw = localStorage.getItem("wikago_user");
       return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
     }
   });
-  const [token, setToken] = useState(() => localStorage.getItem("bizdesk_token"));
+  const [token, setToken] = useState(() => localStorage.getItem("wikago_token"));
   const [businesses, setBusinesses] = useState([]);
   const [activeBusiness, setActiveBusiness] = useState(() => {
     try {
-      const raw = localStorage.getItem("bizdesk_active_business");
+      const raw = localStorage.getItem("wikago_active_business");
       return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
@@ -27,8 +27,8 @@ export const AuthProvider = ({ children }) => {
   const setSession = (t, u) => {
     setToken(t);
     setUser(u);
-    localStorage.setItem("bizdesk_token", t);
-    localStorage.setItem("bizdesk_user", JSON.stringify(u));
+    localStorage.setItem("wikago_token", t);
+    localStorage.setItem("wikago_user", JSON.stringify(u));
   };
 
   const logout = () => {
@@ -36,20 +36,20 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
     setBusinesses([]);
     setActiveBusiness(null);
-    localStorage.removeItem("bizdesk_token");
-    localStorage.removeItem("bizdesk_user");
-    localStorage.removeItem("bizdesk_active_business");
-    localStorage.removeItem("bizdesk_business_id");
+    localStorage.removeItem("wikago_token");
+    localStorage.removeItem("wikago_user");
+    localStorage.removeItem("wikago_active_business");
+    localStorage.removeItem("wikago_business_id");
   };
 
   const refreshBusinesses = useCallback(async () => {
-    const t = localStorage.getItem("bizdesk_token");
+    const t = localStorage.getItem("wikago_token");
     if (!t) return [];
     try {
       const r = await api.get("/businesses");
       setBusinesses(r.data);
       // If active is missing or invalid, pick first
-      const stored = localStorage.getItem("bizdesk_active_business");
+      const stored = localStorage.getItem("wikago_active_business");
       const activeId = stored ? JSON.parse(stored)?.id : null;
       const found = r.data.find((b) => b.id === activeId);
       if (!found && r.data.length > 0) {
@@ -66,11 +66,11 @@ export const AuthProvider = ({ children }) => {
   const setActive = (biz) => {
     setActiveBusiness(biz);
     if (biz) {
-      localStorage.setItem("bizdesk_active_business", JSON.stringify(biz));
-      localStorage.setItem("bizdesk_business_id", biz.id);
+      localStorage.setItem("wikago_active_business", JSON.stringify(biz));
+      localStorage.setItem("wikago_business_id", biz.id);
     } else {
-      localStorage.removeItem("bizdesk_active_business");
-      localStorage.removeItem("bizdesk_business_id");
+      localStorage.removeItem("wikago_active_business");
+      localStorage.removeItem("wikago_business_id");
     }
   };
 

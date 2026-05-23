@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
 
-# BizDesk routers
+# WIKAGO routers
 from app.routers.auth_router import router as auth_router
 from app.routers.businesses import router as businesses_router
 from app.routers.inventory import router as inventory_router
@@ -19,8 +19,9 @@ from app.routers.misc import router as misc_router
 from app.routers.analytics import router as analytics_router
 from app.routers.templates import router as templates_router
 from app.routers.export import router as export_router
+from app.routers.admin import router as admin_router
 
-app = FastAPI(title="BizDesk API", version="1.0.0")
+app = FastAPI(title="WIKAGO API", version="1.0.0")
 
 # Single /api prefix
 api_router = APIRouter(prefix="/api")
@@ -28,7 +29,7 @@ api_router = APIRouter(prefix="/api")
 
 @api_router.get("/")
 async def root():
-    return {"app": "BizDesk", "ok": True}
+    return {"app": "WIKAGO", "ok": True}
 
 
 @api_router.get("/health")
@@ -47,6 +48,7 @@ api_router.include_router(misc_router)
 api_router.include_router(analytics_router)
 api_router.include_router(templates_router)
 api_router.include_router(export_router)
+api_router.include_router(admin_router)
 
 app.include_router(api_router)
 

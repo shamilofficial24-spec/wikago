@@ -50,7 +50,7 @@ export default function Signup() {
 
       <div className="relative w-full max-w-md">
         <div className="text-white mb-6 text-center">
-          <h1 className="font-heading font-extrabold text-4xl tracking-tighter">BizDesk</h1>
+          <h1 className="font-heading font-extrabold text-4xl tracking-tighter">WIKAGO</h1>
           <p className="text-white/70 mt-1 text-sm">Start managing your business in 2 minutes.</p>
         </div>
 

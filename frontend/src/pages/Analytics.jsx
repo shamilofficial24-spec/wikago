@@ -62,7 +62,7 @@ export default function Analytics() {
               <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold inline-flex items-center gap-1"><TrendingUp className="h-3 w-3" /> Profit Trend</div>
               <div className="text-xs text-muted-foreground">Daily</div>
             </div>
-            <div className="h-48 mt-2">
+            <div className="h-48 mt-2" style={{ minHeight: 192 }}>
               {trend.every((d) => d.profit === 0 && d.revenue === 0) ? (
                 <div className="h-full grid place-items-center text-sm text-muted-foreground">No orders in this period</div>
               ) : (

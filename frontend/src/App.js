@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/lib/auth";
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -18,6 +18,7 @@ import Settings from "@/pages/Settings";
 import Purchases from "@/pages/Purchases";
 import Remittances from "@/pages/Remittances";
 import Finance from "@/pages/Finance";
+import MiscEntries from "@/pages/MiscEntries";
 
 function Shell({ Page }) {
   return (
@@ -30,6 +31,13 @@ function Shell({ Page }) {
 }
 
 export default function App() {
+  useEffect(() => {
+    // Init dark mode from localStorage
+    if (localStorage.getItem("wikago_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  }, []);
+
   return (
     <AuthProvider>
       <BrowserRouter>
@@ -48,6 +56,7 @@ export default function App() {
           <Route path="/purchases" element={<Shell Page={Purchases} />} />
           <Route path="/remittances" element={<Shell Page={Remittances} />} />
           <Route path="/finance" element={<Shell Page={Finance} />} />
+          <Route path="/misc" element={<Shell Page={MiscEntries} />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

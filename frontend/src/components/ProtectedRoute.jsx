@@ -7,7 +7,7 @@ export default function ProtectedRoute({ children, requireBusiness = true }) {
   if (loading) {
     return (
       <div className="min-h-screen grid place-items-center bg-background">
-        <div className="text-muted-foreground text-sm animate-pulse-soft">Loading BizDesk…</div>
+        <div className="text-muted-foreground text-sm animate-pulse-soft">Loading WIKAGO…</div>
       </div>
     );
   }

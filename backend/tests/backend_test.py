@@ -1,4 +1,4 @@
-"""BizDesk Backend API tests
+"""WIKAGO Backend API tests
 Covers: auth, businesses, inventory, orders (+bulk/preview), purchases,
 remittances, misc, analytics (dashboard/trend/leaderboard/break-even/finance),
 export, and cross-tenant isolation.

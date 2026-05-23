@@ -128,7 +128,7 @@ export default function Finance() {
               <div className="text-sm text-muted-foreground text-center py-6">No expenses in this period</div>
             ) : (
               <div className="grid grid-cols-2 gap-3 items-center">
-                <div className="h-44">
+                <div className="h-44" style={{ minHeight: 176 }}>
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie data={data.expense_breakdown} dataKey="value" nameKey="name" innerRadius={40} outerRadius={70} paddingAngle={2}>

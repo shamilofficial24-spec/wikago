@@ -57,7 +57,7 @@ export default function Login() {
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-soft" />
             Built for India · COD-first
           </div>
-          <h1 className="font-heading font-extrabold text-4xl tracking-tighter">BizDesk</h1>
+          <h1 className="font-heading font-extrabold text-4xl tracking-tighter">WIKAGO</h1>
           <p className="text-white/70 mt-1 text-sm">All-in-one business management for sellers</p>
         </div>
 
@@ -128,7 +128,7 @@ export default function Login() {
           </form>
 
           <div className="mt-5 text-sm text-center text-muted-foreground">
-            New to BizDesk?{" "}
+            New to WIKAGO?{" "}
             <Link to="/signup" data-testid="link-signup" className="text-primary font-semibold inline-flex items-center gap-1">
               Create an account <ArrowRight className="h-3 w-3" />
             </Link>

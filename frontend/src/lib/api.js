@@ -6,9 +6,9 @@ export const API_BASE = `${BACKEND_URL}/api`;
 const api = axios.create({ baseURL: API_BASE });
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("bizdesk_token");
+  const token = localStorage.getItem("wikago_token");
   if (token) config.headers.Authorization = `Bearer ${token}`;
-  const bizId = localStorage.getItem("bizdesk_business_id");
+  const bizId = localStorage.getItem("wikago_business_id");
   if (bizId && !config.params?.business_id && config.method !== "post" && config.url?.includes("/auth") === false) {
     // We attach business_id as query param where needed at call-site
   }
@@ -21,8 +21,8 @@ api.interceptors.response.use(
     if (err.response?.status === 401) {
       const path = window.location.pathname;
       if (path !== "/login" && path !== "/signup" && path !== "/profile" && !path.startsWith("/auth")) {
-        localStorage.removeItem("bizdesk_token");
-        localStorage.removeItem("bizdesk_user");
+        localStorage.removeItem("wikago_token");
+        localStorage.removeItem("wikago_user");
         window.location.href = "/login";
       }
     }
